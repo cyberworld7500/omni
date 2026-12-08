@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OMNI Features — SQL injection, WAF bypass, credential extraction, AD exploitation, cloud security, mobile pentest, C2 management.">
+    <title>Features — OMNI Pentest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">◆ OMNI</a>
+            <div class="nav-menu">
+                <a href="/features.html">Features</a>
+                <a href="/download.html">Download</a>
+                <a href="/docs.html">Docs</a>
+                <a href="/legal.html">About</a>
+                <a href="https://github.com/masscrack/omni" target="_blank" class="github-link" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>OMNI Capabilities</h1>
+            <p>10 specialized agents working in concert for complete pentesting automation</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="features-detailed">
+            <div class="feature-block">
+                <div class="feature-number">01</div>
+                <h2>SQL Injection & RCE Chaining</h2>
+                <p>Autonomous exploitation chains that automatically discover SQL injection vulnerabilities, craft payloads, and chain them to remote code execution. Real-time WAF detection and payload adaptation. Supports MySQL, PostgreSQL, MSSQL, Oracle, SQLite.</p>
+                <div class="feature-tags">
+                    <span class="tag">SQLi</span>
+                    <span class="tag">RCE</span>
+                    <span class="tag">Chaining</span>
+                    <span class="tag">Automated</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">02</div>
+                <h2>WAF Evasion & Bypass</h2>
+                <p>Multi-layer WAF fingerprinting and evasion engine. Detects and bypasses Cloudflare, AWS WAF, Akamai, F5, ModSecurity, and custom WAF implementations. Automatic payload encoding (11+ techniques), request mutation, timing adjustments, and user-agent rotation.</p>
+                <div class="feature-tags">
+                    <span class="tag">WAF</span>
+                    <span class="tag">Evasion</span>
+                    <span class="tag">Encoding</span>
+                    <span class="tag">Stealth</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">03</div>
+                <h2>Credential Extraction</h2>
+                <p>Multi-vector credential harvesting: memory dumping, session token extraction, vault cracking, browser credential recovery, SSH key hunting, crypto wallet discovery. Supports plaintext, hashed, and encrypted credential extraction with automatic decryption attempts.</p>
+                <div class="feature-tags">
+                    <span class="tag">Creds</span>
+                    <span class="tag">Wallets</span>
+                    <span class="tag">Sessions</span>
+                    <span class="tag">Extraction</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">04</div>
+                <h2>Active Directory Exploitation</h2>
+                <p>Comprehensive AD enumeration, user/group discovery, permission analysis, delegation abuse (Kerberoasting, unconstrained delegation), credential spraying, golden ticket generation, and privilege escalation chains. LDAP, Kerberos, and SMB enumeration.</p>
+                <div class="feature-tags">
+                    <span class="tag">AD</span>
+                    <span class="tag">Kerberos</span>
+                    <span class="tag">Privesc</span>
+                    <span class="tag">Windows</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">05</div>
+                <h2>Cloud IAM Abuse</h2>
+                <p>AWS, Azure, GCP security assessment. S3 bucket enumeration, IAM policy analysis, privilege escalation, service account compromise, cloud resource discovery, misconfiguration detection. Automatic cross-account access testing and role assumption chains.</p>
+                <div class="feature-tags">
+                    <span class="tag">AWS</span>
+                    <span class="tag">Cloud</span>
+                    <span class="tag">IAM</span>
+                    <span class="tag">Misconfiguration</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">06</div>
+                <h2>Mobile & IoT Security</h2>
+                <p>Android and iOS vulnerability assessment, APK unpacking/decompiling, dynamic analysis via instrumentation, firmware extraction, embedded credential hunting, API endpoint discovery. Support for ARM, x86, and MIPS architectures.</p>
+                <div class="feature-tags">
+                    <span class="tag">Mobile</span>
+                    <span class="tag">Android</span>
+                    <span class="tag">iOS</span>
+                    <span class="tag">IoT</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">07</div>
+                <h2>Post-Exploitation C2</h2>
+                <p>Embedded command & control framework for persistent access. Reverse shell generation, DNS-over-HTTPS tunneling, WebSocket C2, multi-stage payload delivery, process injection, in-memory code execution, and anti-forensics capabilities.</p>
+                <div class="feature-tags">
+                    <span class="tag">C2</span>
+                    <span class="tag">Persistence</span>
+                    <span class="tag">Payload</span>
+                    <span class="tag">Post-Exploit</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">08</div>
+                <h2>Web Application Scanning</h2>
+                <p>Comprehensive web vulnerability scanning: XSS, CSRF, XXE, path traversal, SSRF, insecure deserialization, dependency vulnerability detection. Custom fingerprinting of 50+ web technologies. Headless browser automation for JavaScript-heavy apps.</p>
+                <div class="feature-tags">
+                    <span class="tag">WebApp</span>
+                    <span class="tag">XSS</span>
+                    <span class="tag">Scanning</span>
+                    <span class="tag">Automation</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">09</div>
+                <h2>Network & Protocol Exploitation</h2>
+                <p>DNS enumeration and poisoning, SMTP/POP3 brute force, SSH key cracking, SSL/TLS analysis, certificate spoofing, network segmentation testing, protocol fuzzing, and custom protocol exploitation framework.</p>
+                <div class="feature-tags">
+                    <span class="tag">Network</span>
+                    <span class="tag">Protocol</span>
+                    <span class="tag">Fuzzing</span>
+                    <span class="tag">Enumeration</span>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-number">10</div>
+                <h2>AI-Powered Social Engineering</h2>
+                <p>Automated phishing campaign generation, credential harvesting page cloning, email spoofing, SMS/voice automation, multi-channel attack coordination, and victim behavior profiling. Context-aware payload generation based on target reconnaissance.</p>
+                <div class="feature-tags">
+                    <span class="tag">SocialEng</span>
+                    <span class="tag">Phishing</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">OSINT</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="agent-architecture">
+            <h2>The 15 Autonomous Agents</h2>
+            <p>OMNI orchestrates 15 specialized AI agents that work independently and in parallel:</p>
+            <div class="agents-list">
+                <div class="agent">
+                    <strong>Phantom Brain v6</strong> — Core reasoning engine (ReAct loop, self-correction)
+                </div>
+                <div class="agent">
+                    <strong>Stealth Engine Pro</strong> — L1-L6 evasion layers, WAF bypass, proxy rotation
+                </div>
+                <div class="agent">
+                    <strong>Intel Amplifier</strong> — Target profiling, tech stack fingerprinting, reinforcement learning
+                </div>
+                <div class="agent">
+                    <strong>Chain Builder</strong> — 20+ vulnerability chaining rules, probability scoring
+                </div>
+                <div class="agent">
+                    <strong>SQLi Specialist</strong> — SQL injection detection, payload generation, chaining
+                </div>
+                <div class="agent">
+                    <strong>RCE Hunter</strong> — Remote code execution discovery and exploitation
+                </div>
+                <div class="agent">
+                    <strong>Credential Exfil</strong> — Memory dumping, session extraction, wallet hunting
+                </div>
+                <div class="agent">
+                    <strong>AD Assessor</strong> — Active Directory enumeration and exploitation
+                </div>
+                <div class="agent">
+                    <strong>Cloud Exploiter</strong> — AWS/Azure/GCP IAM abuse and misconfiguration discovery
+                </div>
+                <div class="agent">
+                    <strong>Mobile Pentest</strong> — iOS/Android vulnerability assessment and extraction
+                </div>
+                <div class="agent">
+                    <strong>Web Scanner</strong> — Comprehensive web application vulnerability detection
+                </div>
+                <div class="agent">
+                    <strong>Network Mapper</strong> — Network enumeration, protocol exploitation, fuzzing
+                </div>
+                <div class="agent">
+                    <strong>Social Engineer</strong> — Phishing automation, credential harvesting
+                </div>
+                <div class="agent">
+                    <strong>Post-Exploitation C2</strong> — Command & control, persistence, lateral movement
+                </div>
+                <div class="agent">
+                    <strong>Orchestrator v6</strong> — Master coordination, real-time adaptation, resource management
+                </div>
+            </div>
+        </section>
+
+        <section class="why-omni">
+            <h2>Why OMNI?</h2>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <h4>Autonomous</h4>
+                    <p>AI agents work 24/7 without human intervention. Self-correcting, adaptive, learning.</p>
+                </div>
+                <div class="benefit">
+                    <h4>Comprehensive</h4>
+                    <p>From reconnaissance to post-exploitation. Complete pentest automation in one platform.</p>
+                </div>
+                <div class="benefit">
+                    <h4>Stealthy</h4>
+                    <p>Multi-layer evasion. Defeat WAFs, evade EDR, avoid detection. Built for advanced targets.</p>
+                </div>
+                <div class="benefit">
+                    <h4>Local Execution</h4>
+                    <p>No cloud dependency. Mistral 7B runs locally. Your data stays yours. Complete privacy.</p>
+                </div>
+                <div class="benefit">
+                    <h4>Extensible</h4>
+                    <p>Plugin architecture. Add custom agents, payloads, evasion techniques. Unlimited customization.</p>
+                </div>
+                <div class="benefit">
+                    <h4>Professional Grade</h4>
+                    <p>Production-ready. Battle-tested. Used by elite security teams worldwide.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>OMNI</h4>
+                    <p>Professional pentesting automation for authorized security assessments only.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="/features.html">Features</a></li>
+                        <li><a href="/docs.html">Documentation</a></li>
+                        <li><a href="/download.html">Download</a></li>
+                        <li><a href="/legal.html">Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/legal.html#about">About</a></li>
+                        <li><a href="/legal.html#privacy">Privacy</a></li>
+                        <li><a href="/legal.html#terms">Terms</a></li>
+                        <li><a href="https://github.com/masscrack/omni" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Paranoid Consulting. OMNI Pentest — Authorized Security Assessment Tool.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

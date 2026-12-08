@@ -1,0 +1,15 @@
+{
+  "id": "hash-crack",
+  "title": "Craquage de hashes (john / hashcat)",
+  "objective": "identifier automatiquement le format de chaque hash puis craquer par dictionnaire (rockyou) et règles",
+  "tools": ["john", "hashcat", "identify-hash"],
+  "stages": [
+    { "name": "Collecte", "tool": "campagne", "cmd": "réunir les hashes des findings (SQLi dump, fichiers de config, exfil…)" },
+    { "name": "Identification format", "tool": "heuristique", "cmd": "$2y$→bcrypt, $6$→sha512crypt, 32hex→md5, 40hex→sha1, *41→mysql_sha1, 64hex→sha256" },
+    { "name": "john par format", "tool": "john", "cmd": "john --wordlist=rockyou.txt --format=FORMAT hashes.txt --pot=john.pot" },
+    { "name": "hashcat accéléré", "tool": "hashcat", "cmd": "hashcat -m MODE -a 0 -w 3 hashes.txt rockyou.txt (si GPU dispo)" },
+    { "name": "Règles mutation", "tool": "john", "cmd": "john --wordlist=rockyou.txt --rules=best64 → passe uniquement si échec sans règles" }
+  ],
+  "outcomes": "plaintext des hashes + score de sécurité des mots de passe",
+  "rationale": "Le format inconnu = 0 résultat. Toujours identifier d'abord, puis utiliser john avec le bon --format. rockyou est le meilleur ratio résultat/temps pour des creds réellement utilisés."
+}

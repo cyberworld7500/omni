@@ -1,0 +1,17 @@
+{
+  "id": "web-app-assault",
+  "title": "Assaut applicatif web",
+  "objective": "XSS (réfléchi/DOM), injection de commandes (CMDi), fuzzing répertoires & paramètres, fichiers sensibles",
+  "tools": ["dalfox", "ffuf", "feroxbuster", "commix", "whatweb", "curl", "httpx"],
+  "stages": [
+    { "name": "Fingerprint techno", "tool": "whatweb", "cmd": "whatweb -a 3 -q URL" },
+    { "name": "En-têtes sécurité", "tool": "curl", "cmd": "curl -sk -m 12 -I URL → manque HSTS/CSP/XFO/XCTO → finding medium" },
+    { "name": "Fichiers sensibles", "tool": "curl", "cmd": "robots.txt, .env, .git/config, wp-config.php.bak, backup.zip, server-status" },
+    { "name": "Fuzzing répertoires", "tool": "ffuf", "cmd": "ffuf -u URL/FUZZ -w raft-medium-directories.txt -mc 200,204,301,302,307,401,403 -t 40 -s" },
+    { "name": "XSS réfléchi/DOM", "tool": "dalfox", "cmd": "dalfox url URL --deep --custom-payload xss-payloads.txt --skip-bav" },
+    { "name": "Injection commandes", "tool": "commix", "cmd": "commix --url URL/SHELL_PARAM -v 1 --level 2" },
+    { "name": "Détection formulaires", "tool": "curl", "cmd": "Extraire <form> de la page : candidats SQLi/LFI" }
+  ],
+  "outcomes": "findings XSS/CMDi classés + liste des points d'entrée pour SQLi & exploitation",
+  "rationale": "Dalfox est plus fiable que les payloads curl naïfs. Commix gère l'injection de commandes. Le fuzzing top-2000 est un bon compromis vitesse/couverture."
+}

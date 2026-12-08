@@ -1,0 +1,46 @@
+{
+  "name": "omni-pentest",
+  "version": "8.0.0",
+  "description": "OMNI Pentest v8 — Plateforme autonome de pentest. 15 agents IA, John the Ripper, THC Hydra, MassCrack, WiFi MITM, crypto wallet hunter, GUI web pro.",
+  "main": "omni-gui.js",
+  "scripts": {
+    "start": "node omni-gui.js",
+    "gui": "node omni-gui.js",
+    "agent": "node omni-agent-v6.js",
+    "bot": "node omni-telegram-x.js",
+    "setup": "node setup.js",
+    "check": "node --check omni-gui.js && node --check omni-agent-v6.js && node --check modules/tools-registry.js",
+    "diagnostic": "node diagnostic.js",
+    "dev": "node omni-gui.js"
+  },
+  "keywords": [
+    "pentest", "penetration-testing", "cybersecurity", "red-team", "exploit",
+    "john-the-ripper", "thc-hydra", "hash-cracking", "wifi-attack",
+    "subdomain-enum", "vulnerability-scanner", "autonomous-agent",
+    "fastify", "offensive-security"
+  ],
+  "author": "Paranoid Technology",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cyberworld7500/omni.git"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {
+    "@fastify/multipart": "^10.0.0",
+    "@fastify/static": "^9.1.3",
+    "axios": "^1.20.0",
+    "bip39": "^3.1.0",
+    "bitcoinjs-lib": "^7.0.5",
+    "bs58check": "^4.0.0",
+    "dotenv": "^16.6.1",
+    "ecpair": "^3.0.1",
+    "ethers": "^5.8.0",
+    "fastify": "^5.12.8",
+    "node-telegram-bot-api": "^1.2.0",
+    "playwright": "^1.60.0",
+    "socket.io": "^4.8.3",
+    "tiny-secp256k1": "^2.2.4",
+    "ws": "^8.20.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "auth-bruteforce",
+  "title": "Brute-force authentifications",
+  "objective": "obtenir des identifiants valides sur les services exposés (ssh, ftp, mysql, rdp, smtp, postgres, phpMyAdmin…)",
+  "tools": ["hydra", "medusa", "nmap", "curl"],
+  "stages": [
+    { "name": "Lister services auth", "tool": "nmap", "cmd": "À partir du profil : ports avec service ssh/ftp/mysql/rdp/smtp/postgres/…" },
+    { "name": "Usernames top", "tool": "fichier", "cmd": "top-usernames-shortlist.txt (root/admin/user/test/…) + usernames du CMS si web" },
+    { "name": "Passwords top", "tool": "fichier", "cmd": "2025-most-used-passwords.txt ou rockyou.txt (tronqué 10k)" },
+    { "name": "Hydra ciblé", "tool": "hydra", "cmd": "hydra -L users -P pass -t 12 -f -o hydra_SVC.txt svc://HOST:PORT" },
+    { "name": "Identifiants par défaut", "tool": "manuel+curl", "cmd": "Tester creds par défaut par produit (mysql root/root, tomcat admin/admin, phpmyadmin…) → listes par service" },
+    { "name": "Brute-force formulaires", "tool": "hydra http-post-form", "cmd": "hydra -L users -P pass HOST http-post-form \"/login:user=^USER^&pass=^PASS^:F=invalid\" si portail détecté" }
+  ],
+  "outcomes": "identifiants valides (critical findings) + base des tentatives pour rapport",
+  "rationale": "Cibler d'abord un service unique avec les meilleures listes plutôt que tout brute-forcer. -f s'arrête au premier succès. Graceful : -W 5 (5s/pass) évite les lockouts."
+}

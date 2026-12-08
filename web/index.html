@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OMNI Pentest v8 - Plateforme d'orchestration autonome pour tests de pénétration. Remplacez votre équipe de 15 pentesters avec l'IA.">
+  <meta name="keywords" content="pentest, pentesting, automatisation, sécurité, exploitation, AI, OMNI, Paranoid Tech">
+  <meta name="author" content="Paranoid Tech">
+  <title>OMNI Pentest v8 - Plateforme Autonome pour Professionnels</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">◆</span>
+        <span class="logo-text">OMNI</span>
+        <span class="logo-subtitle">by Paranoid Tech</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#features">Capacités</a></li>
+        <li><a href="#how-it-works">Fonctionnement</a></li>
+        <li><a href="#pricing">Tarification</a></li>
+        <li><a href="#download">Télécharger</a></li>
+        <li><a href="./docs.html">Documentation</a></li>
+        <li><a href="https://github.com/cyberworld7500/omni" class="btn-github" target="_blank">★ GitHub</a></li>
+      </ul>
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-background">
+      <div class="grid-overlay"></div>
+      <div class="animated-bg"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">PROFESSIONNEL UNIQUEMENT</div>
+        <h1>OMNI Pentest v8</h1>
+        <p class="hero-subtitle">Orchestration Autonome pour Tests de Pénétration</p>
+        <p class="hero-description">
+          Remplacez votre équipe de 15 pentesters avec une IA autonome.<br>
+          SQL Injection, RCE Chains, WAF Bypass, C2 Management, Cloud Security.<br>
+          <strong>Local Mistral 7B. Zéro dépendances cloud.</strong>
+        </p>
+        <div class="hero-cta">
+          <a href="#download" class="btn btn-primary">Télécharger Maintenant</a>
+          <a href="./docs.html" class="btn btn-secondary">Documentation</a>
+          <a href="https://github.com/cyberworld7500/omni/releases" class="btn btn-tertiary" target="_blank">Voir les Releases</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">15</div>
+            <div class="stat-label">Agents IA Autonomes</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">80+</div>
+            <div class="stat-label">Patterns de Credentials</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Couches de Stealth</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Chaînes d'Exploitation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Capacités Principales</h2>
+        <p>15 agents spécialisés pour couvrir l'intégralité du cycle de pentest</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>OSINT & Reconnaissance</h3>
+          <p>Fingerprinting technologique, énumération de sous-domaines, cartographie complète de la surface d'attaque</p>
+          <ul class="feature-list">
+            <li>50+ signatures technologiques</li>
+            <li>Scoring de surface d'attaque</li>
+            <li>Apprentissage cross-target</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💉</div>
+          <h3>SQL Injection Automatisée</h3>
+          <p>Détection, exploitation, extraction et exfiltration de données complètement autonomes</p>
+          <ul class="feature-list">
+            <li>Bypass WAF/IDS</li>
+            <li>Automatisation complète</li>
+            <li>Encodage intelligent</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⛓️</div>
+          <h3>Chaînage d'Exploits (RCE)</h3>
+          <p>Connexion automatique de vulnérabilités multiples en chaînes d'exploitation complexes</p>
+          <ul class="feature-list">
+            <li>20+ règles de chaînage</li>
+            <li>Scoring probabiliste</li>
+            <li>Simulation automatique</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Contournement WAF (6 Couches)</h3>
+          <p>Stealth engine multi-couche avec rotation de proxies et mutation intelligente des payloads</p>
+          <ul class="feature-list">
+            <li>Fingerprinting WAF</li>
+            <li>11+ encodeurs</li>
+            <li>Rotation de proxies</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🗝️</div>
+          <h3>Extraction de Credentials</h3>
+          <p>Détection et extraction de 80+ patterns de credentials, portefeuilles crypto, hashes, etc.</p>
+          <ul class="feature-list">
+            <li>80+ patterns de credentials</li>
+            <li>Chasse aux wallets crypto</li>
+            <li>Cracking de hashes</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <h3>Post-Exploitation & C2</h3>
+          <p>Gestion de callbacks, persistance, mouvement latéral et maintenance d'accès</p>
+          <ul class="feature-list">
+            <li>C2 Management</li>
+            <li>Persistence chains</li>
+            <li>Lateral movement</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">☁️</div>
+          <h3>Sécurité Cloud (AWS/GCP/Azure)</h3>
+          <p>Exploitation des IAM, énumération de buckets, détection de misconfigurations</p>
+          <ul class="feature-list">
+            <li>Abus IAM</li>
+            <li>Bucket enumeration</li>
+            <li>Misconfigurations</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Active Directory & Kerberos</h3>
+          <p>Exploitation d'AD, Kerberos, SMB relay, takeover de domaine</p>
+          <ul class="feature-list">
+            <li>Kerberos attacks</li>
+            <li>SMB relay</li>
+            <li>Domain takeover</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Mobile & Android</h3>
+          <p>Décompilation APK, analyse iOS, instrumentation, extraction d'assets</p>
+          <ul class="feature-list">
+            <li>APK decompilation</li>
+            <li>iOS analysis</li>
+            <li>Instrumentation</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>Moteur IA Autonome (PHANTOM)</h3>
+          <p>Boucle ReAct avec apprentissage, correction automatique et adaptation stratégique</p>
+          <ul class="feature-list">
+            <li>Mistral 7B local</li>
+            <li>ReAct reasoning</li>
+            <li>Auto-correction</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Ciblage en Masse</h3>
+          <p>Gestion de campagnes, scans parallèles, orchestration multi-cibles</p>
+          <ul class="feature-list">
+            <li>Campaign management</li>
+            <li>Parallel scanning</li>
+            <li>Batch operations</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Rapports & Findings</h3>
+          <p>Rapports CISO, export JSON, analyse des chaînes, prioritization automatique</p>
+          <ul class="feature-list">
+            <li>Rapports CISO</li>
+            <li>JSON findings</li>
+            <li>Chain analysis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>Comment ça Fonctionne?</h2>
+        <p>Une orchestration autonome en 4 étapes</p>
+      </div>
+      <div class="workflow-grid">
+        <div class="workflow-step">
+          <div class="step-number">1</div>
+          <h3>Configuration Cible</h3>
+          <p>Vous spécifiez l'URL ou le réseau à tester. OMNI charge la configuration.</p>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="step-number">2</div>
+          <h3>Reconnaissance + Profiling</h3>
+          <p>15 agents lancent en parallèle: OSINT, fingerprinting, surface mapping, tech stack detection.</p>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="step-number">3</div>
+          <h3>Exploitation Autonome</h3>
+          <p>SQLi, RCE, WAF bypass, extraction. Le cerveau IA décide des stratégies et s'adapte.</p>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="step-number">4</div>
+          <h3>Rapport & Findings</h3>
+          <p>Findings priorisés, chaînes d'exploitation documentées, export CISO-ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="tech-stack">
+    <div class="container">
+      <div class="section-header">
+        <h2>Architecture & Technologies</h2>
+        <p>Construit pour la performance et la flexibilité</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <h4>Moteur Principal</h4>
+          <p><strong>Node.js</strong> - Performance, scalabilité, multi-threading</p>
+        </div>
+        <div class="tech-item">
+          <h4>Modèle IA</h4>
+          <p><strong>Mistral 7B</strong> - Local, open-source, zéro cloud APIs</p>
+        </div>
+        <div class="tech-item">
+          <h4>Agents Spécialisés</h4>
+          <p><strong>15 modules</strong> - Reconnaissance, exploitation, extraction, post-exploitation</p>
+        </div>
+        <div class="tech-item">
+          <h4>Stealth Engine</h4>
+          <p><strong>6 couches</strong> - Network, proxy, payload, anti-forensics</p>
+        </div>
+        <div class="tech-item">
+          <h4>Interface</h4>
+          <p><strong>Web GUI</strong> - Fastify, WebSockets, real-time monitoring</p>
+        </div>
+        <div class="tech-item">
+          <h4>Contrôle Distant</h4>
+          <p><strong>Telegram Bot</strong> - Management depuis n'importe où</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tarification Professionnelle</h2>
+        <p>OMNI est réservé aux professionnels de la sécurité autorisés</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>OMNI Professionnel</h3>
+            <p class="pricing-subtitle">Accès complet</p>
+          </div>
+          <div class="pricing-value">
+            <span class="price">€500</span>
+            <span class="period">/an</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> Les 15 agents autonomes</li>
+            <li><span class="check">✓</span> Scan sans limite</li>
+            <li><span class="check">✓</span> Accès au code source</li>
+            <li><span class="check">✓</span> Modules personnalisés</li>
+            <li><span class="check">✓</span> Local Mistral 7B</li>
+            <li><span class="check">✓</span> Mises à jour annuelles</li>
+            <li><span class="check">✓</span> Support technique</li>
+            <li><span class="check">✓</span> Accès GitHub privé</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="window.location.href='https://github.com/cyberworld7500/omni/releases'">Accéder à la Release</button>
+          <p class="pricing-note">Système de paiement: Bientôt disponible (Stripe, Crypto)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section class="requirements">
+    <div class="container">
+      <div class="section-header">
+        <h2>Configuration Requise</h2>
+        <p>Que ce soit pour tester une cible simple ou orchestrer une campagne massive</p>
+      </div>
+      <div class="requirements-grid">
+        <div class="requirement-card">
+          <h3>💻 Minimum</h3>
+          <ul>
+            <li><strong>CPU:</strong> 4 cores</li>
+            <li><strong>RAM:</strong> 8 GB</li>
+            <li><strong>Disque:</strong> 20 GB SSD</li>
+            <li><strong>Node.js:</strong> 18+</li>
+          </ul>
+          <p class="req-use">Pour tests simples, single-target</p>
+        </div>
+        <div class="requirement-card">
+          <h3>🚀 Recommandé</h3>
+          <ul>
+            <li><strong>CPU:</strong> 8+ cores</li>
+            <li><strong>RAM:</strong> 16 GB</li>
+            <li><strong>Disque:</strong> 50 GB SSD</li>
+            <li><strong>Node.js:</strong> 20 LTS</li>
+          </ul>
+          <p class="req-use">Pour production, multi-targets</p>
+        </div>
+        <div class="requirement-card">
+          <h3>🏢 Enterprise</h3>
+          <ul>
+            <li><strong>CPU:</strong> 16+ cores</li>
+            <li><strong>RAM:</strong> 32+ GB</li>
+            <li><strong>Disque:</strong> 200+ GB NVMe</li>
+            <li><strong>Node.js:</strong> Latest LTS + Clustering</li>
+          </ul>
+          <p class="req-use">Pour campagnes massives, 10-100+ cibles</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD SECTION -->
+  <section id="download" class="download">
+    <div class="container">
+      <div class="section-header">
+        <h2>Télécharger OMNI v8</h2>
+        <p>Disponible sur toutes les plateformes</p>
+      </div>
+      <div class="download-grid">
+        <a href="https://github.com/cyberworld7500/omni/releases" class="download-card" target="_blank">
+          <div class="download-icon">🐧</div>
+          <h3>Linux</h3>
+          <p>.deb (Debian/Ubuntu)</p>
+          <span class="download-link">→ Télécharger</span>
+        </a>
+        <a href="https://github.com/cyberworld7500/omni/releases" class="download-card" target="_blank">
+          <div class="download-icon">🍎</div>
+          <h3>macOS</h3>
+          <p>.dmg (Intel & Apple Silicon)</p>
+          <span class="download-link">→ Télécharger</span>
+        </a>
+        <a href="https://github.com/cyberworld7500/omni/releases" class="download-card" target="_blank">
+          <div class="download-icon">🪟</div>
+          <h3>Windows</h3>
+          <p>.exe (64-bit)</p>
+          <span class="download-link">→ Télécharger</span>
+        </a>
+        <a href="https://github.com/cyberworld7500/omni/releases" class="download-card" target="_blank">
+          <div class="download-icon">📦</div>
+          <h3>Source</h3>
+          <p>.zip (Universal)</p>
+          <span class="download-link">→ Télécharger</span>
+        </a>
+      </div>
+
+      <div class="quickstart">
+        <h3>Quick Start (depuis les sources)</h3>
+        <div class="code-block">
+          <pre><code>git clone https://github.com/cyberworld7500/omni.git
+cd omni && npm install
+npm run setup
+
+# Lancer OMNI
+node omni-agent-v8.js https://target.com
+
+# Ou avec options
+node omni-agent-v8.js https://target.com --headless --no-stealth</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-final">
+    <div class="container">
+      <h2>Êtes-vous Prêt?</h2>
+      <p>Rejoignez les professionnels qui automatisent 15 pentesters avec l'IA</p>
+      <div class="cta-buttons">
+        <a href="#download" class="btn btn-primary btn-lg">Télécharger Maintenant</a>
+        <a href="./docs.html" class="btn btn-secondary btn-lg">Voir la Documentation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>OMNI</h4>
+          <p>Orchestration autonome pour tests de pénétration professionnels.</p>
+          <div class="footer-links">
+            <a href="https://github.com/cyberworld7500/omni" target="_blank">GitHub</a>
+            <a href="./docs.html">Documentation</a>
+            <a href="./legal.html">Légal</a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Liens Rapides</h4>
+          <ul>
+            <li><a href="#features">Capacités</a></li>
+            <li><a href="#how-it-works">Fonctionnement</a></li>
+            <li><a href="#pricing">Tarification</a></li>
+            <li><a href="#download">Télécharger</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Ressources</h4>
+          <ul>
+            <li><a href="./docs.html">Quick Start</a></li>
+            <li><a href="https://github.com/cyberworld7500/omni/issues" target="_blank">Issues</a></li>
+            <li><a href="https://github.com/cyberworld7500/omni" target="_blank">Source Code</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024-2026 <strong>Paranoid Tech</strong> | OMNI Pentest v8</p>
+        <p class="footer-disclaimer">OMNI est une plateforme pour tester la sécurité en milieu autorisé uniquement. Conformité légale requise.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

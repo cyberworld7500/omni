@@ -1,0 +1,418 @@
+# Prompt Claude Code — Évolution MassCrack : Contexteur Intelligent v2
+
+## Objectif
+Transformer MassCrack d'un mass-scanner déterministe (score 28/100) en un agent de pentest contextuel avec raisonnement, chaînage, spécialisation et mémoire (score 90+/100).
+
+## Architecture actuelle (à lire avant toute modification)
+Fichiers clés à lire impérativement :
+- modules/mass-cracker-pro.js — Pipeline principal 10 phases
+- modules/masscrack-extractor-v7.js — Extraction profonde de crédentials
+- modules/loot-triage.js — Dedup SHA256 + classification sévérité
+- modules/phantom-brain-v6.js — Moteur ReAct existant (à étendre)
+- modules/orchestrator-v6.js — Orchestration multi-vecteurs
+- omni-gui.js — Routes API (surtout /api/masscrack/*)
+- config.json — Configuration système
+- masscrack-elite.js — CLI launcher
+
+## Structure des phases actuelles (mass-cracker-pro.js)
+Phase 0: Setup + cleanup
+Phase 1: Mass Recon (subfinder + massdns + gau)
+Phase 2: HTTPX probe (liveness check)
+Phase 3: Deep crawl (katana + sensitive URL grep)
+Phase 4: Nuclei mega-scan (critical/high + exploit-tagged)
+Phase 5: Cloud & secret hunting (AWS, SMTP, DB, tokens)
+Phase 6: Mega loot extraction (passwords, emails, keys)
+Phase 7: Build structured results (loot_structured.json + EXPLOIT_GUIDE.json)
+Phase 8: Finalize + archive
+Phase 9: Loot triage (SHA256 dedup + severity)
+Phase 10: Elite extractor v7 (deep fetch + multi-tool + wallet hunting)
+
+Chaque phase est actuellement déterministe : elle s'exécute quels que soient les résultats précédents.
+
+---
+
+## CHANGEMENTS À IMPLÉMENTER
+
+### 1. MOTEUR DE CONTEXTE CIBLE (target-profiler.js)
+
+Créer un nouveau module `modules/target-profiler.js` qui :
+
+**a) Target fingerprinting intelligent :**
+- Analyse les résultats du Phase 1 (subdomaines, patterns DNS) et Phase 2 (headers HTTP, tech stack)
+- Utilise l'API Phantom Brain v6 (déjà existante) pour classifier la cible :
+  - `type: 'ecommerce'` — panier, payment, checkout, products
+  - `type: 'banking'` — login, transaction, account, transfer
+  - `type: 'saas'` — signup, api, dashboard, subscription
+  - `type: 'wordpress'` — wp-content, wp-admin, xmlrpc
+  - `type: 'api'` — swagger, graphql, /api/, /v1/, /rest
+  - `type: 'enterprise'` — outlook, sharepoint, vpn, adfs
+  - `type: 'cloud-native'` — s3, cloudfront, lambda, serverless
+  - `type: 'critical-infra'` — vpn gateway, otp, mfa portal
+
+**b) Matrice de priorisation dynamique :**
+Retourne un objet de configuration qui modifie le comportement des phases :
+
+```javascript
+{
+  type: 'banking',
+  confidence: 0.92,
+  priorities: {
+    phase1: { depth: 'deep', sources: ['ctlogs', 'subfinder', 'amass'] },
+    phase2: { probeAll: true, followRedirects: true },
+    phase3: { katanaDepth: 2, focus: ['login', 'auth', 'token', 'session', '2fa', 'otp', 'transaction', 'account'] },
+    phase4: { templates: ['auth-bypass', 'session-fixation', 'csrf', '2fa-bypass', 'idor', 'logic-flaws'] },
+    phase5: { cloudCheck: false, secretHunt: true },
+    phase10: { fetchDepth: 'deep', validateCredentials: true }
+  },
+  riskFactors: [
+    'handles financial transactions',
+    'PII exposure via /account endpoints',
+    'session tokens in URL parameters detected'
+  ],
+  suggestedChain: ['idor->account_takeover', 'session_fixation->fund_transfer']
+}
+```
+
+**c) Injection dans le pipeline :**
+- Le TargetProfiler est appelé APRÈS Phase 2 (quand on a les headers HTTP et les endpoints)
+- Ses `priorities` sont passées aux phases suivantes via le contexte du job
+- Si confidence < 0.4, on garde le comportement par défaut (fallback)
+
+### 2. ORCHESTRATEUR CONTEXTUEL (orchestrator-contextual.js)
+
+Créer `modules/orchestrator-contextual.js` qui wrappe mass-cracker-pro.js :
+
+**a) Inter-phase decision gates :**
+Entre chaque phase, un DecisionGate analyse les résultats et décide :
+
+```
+Phase 1 (Recon) → [GATE] → Phase 2 ou skip
+Phase 2 (Probe) → [GATE] → Phase 3 ou Phase 4 directement
+Phase 3 (Crawl) → [GATE] → Phase 4 avec templates ajustés
+Phase 4 (Vulns) → [GATE] → Chaînage ou Phase 5
+...
+```
+
+Chaque gate appelle `brain.think()` avec :
+```json
+{
+  "phase": "recon_complete",
+  "target": "example.com",
+  "targetProfile": {...},
+  "findingsThisPhase": [...],
+  "cumulativeFindings": [...],
+  "cumulativeFailures": [...],
+  "options": {
+    "continueToPhase2": { "yes": "Run HTTPX probe", "no": "Abort — no live hosts found" },
+    "adjustThreading": { "yes": "Increase concurrency (lots of subs)", "no": "Keep default" },
+    "runDeeperRecon": { "yes": "Add amass + bruteforce", "no": "Current coverage sufficient" }
+  }
+}
+```
+
+Le brain retourne `{ decisions: { continueToPhase2: true, adjustThreading: false, runDeeperRecon: true }, reasoning: "...", adjustedParams: { numThreads: 16 } }`
+
+**b) Boucle d'adaptation en temps réel :**
+Pendant Phase 4 (Nuclei), si le brain détecte un pattern (ex: 5 SQLi sur le même endpoint), il peut :
+- Lancer sqlmap automatiquement sur cet endpoint
+- Augmenter le niveau de crawl sur les endpoints adjacents
+- Noter "SQL injection chain possible" pour Phase 4→5 gate
+
+Implémentation : un `AdaptiveWatcher` qui tourne en parallèle du scan et envoie des événements au brain.
+
+### 3. CHAÎNE D'ATTAQUES (chain-builder.js — à RENFORCER)
+
+Le fichier `modules/chain-builder.js` existe déjà. Il faut le renforcer avec :
+
+**a) 15+ nouvelles règles de chaînage :**
+```javascript
+rules: [
+  // Web → Creds → Pivot
+  { id: 'sqli_to_creddump', trigger: 'sqli', prerequisite: 'db_access', action: 'sqlmap --dump-all', chainTo: ['ssh_creds', 'mysql_creds', 'admin_panel'] },
+  { id: 'lfi_to_rce', trigger: 'lfi', prerequisite: 'file_read', action: 'log_poisoning', chainTo: ['reverse_shell', 'webshell'] },
+  { id: 'rce_to_shell', trigger: 'rce', prerequisite: 'command_exec', action: 'reverse_shell', chainTo: ['lateral_move', 'exfil'] },
+  { id: 'xss_to_session', trigger: 'xss', prerequisite: 'cookie_steal', action: 'session_hijack', chainTo: ['admin_access', 'data_exfil'] },
+  { id: 'ssrf_to_cloud', trigger: 'ssrf', prerequisite: 'internal_reach', action: 'metadata_exfil', chainTo: ['aws_keys', 'gcp_tokens'] },
+  { id: 'idor_to_pii', trigger: 'idor', prerequisite: 'id_enum', action: 'bulk_pii_extract', chainTo: ['account_takeover', 'fraud'] },
+  { id: 'open_bucket_to_creds', trigger: 'open_s3', prerequisite: 'list_objects', action: 'download_all', chainTo: ['aws_keys', 'db_backups', 'config_files'] },
+  { id: 'subdomain_takeover_to_phish', trigger: 'dangling_cname', prerequisite: 'dns_check', action: 'takeover', chainTo: ['phishing_page', 'cookie_steal'] },
+  { id: 'git_exposure_to_full_source', trigger: '.git_exposed', prerequisite: 'dir_list', action: 'git_dump', chainTo: ['source_review', 'api_keys', 'hardcoded_secrets'] },
+  { id: 'graphql_introspect_to_mutation', trigger: 'graphql_introspect', prerequisite: 'schema_read', action: 'graphql_mutation', chainTo: ['data_exfil', 'priv_esc'] },
+  { id: 'cors_misconfig_to_token', trigger: 'cors_misconfig', prerequisite: 'origin_reflect', action: 'cors_exploit', chainTo: ['api_token_steal', 'account_takeover'] },
+  { id: 'deser_to_rce', trigger: 'java_deser', prerequisite: 'ysoserial', action: 'deser_rce', chainTo: ['reverse_shell', 'persistence'] },
+  { id: 'no_rate_limit_to_bruteforce', trigger: 'no_rate_limit', prerequisite: 'login_endpoint', action: 'password_spray', chainTo: ['account_takeover', 'priv_esc'] },
+  { id: 'jwt_none_to_forgery', trigger: 'jwt_none_algo', prerequisite: 'jwt_decode', action: 'jwt_forge', chainTo: ['admin_access', 'account_takeover'] },
+  { id: 'ssti_to_rce', trigger: 'ssti', prerequisite: 'template_inject', action: 'ssti_rce', chainTo: ['reverse_shell', 'exfil'] },
+  // Multi-hop
+  { id: 'sqli_ssh_ad', trigger: 'sqli', prerequisite: ['db_access', 'ssh_creds_found'], action: 'ssh_pivot', chainTo: ['ad_enum', 'bloodhound', 'dcsync'] },
+  { id: 'rce_cloud_persist', trigger: 'rce', prerequisite: ['command_exec', 'cloud_metadata'], action: 'cloud_keys_exfil', chainTo: ['cloud_persistence', 'data_exfil'] },
+]
+```
+
+**b) Chain Executor :**
+```javascript
+async executeChain(chainId, context) {
+  // 1. Vérifie les prérequis dans les findings actuels
+  // 2. Si prérequis manquants, tente de les obtenir (scan additionnel)
+  // 3. Exécute l'action avec les outils appropriés
+  // 4. Valide le résultat (est-ce que l'étape a vraiment marché ?)
+  // 5. Marque la chaîne comme complétée ou échouée
+  // 6. Ajoute les nouveaux findings au contexte global
+  // 7. Propose la prochaine étape de chaîne
+}
+```
+
+**c) Validation des chaînes :**
+- Avant d'exécuter une chaîne, le brain valide la probabilité de succès (0-1)
+- Si proba < 0.3, la chaîne est marquée "low confidence" et exécutée en mode probe seulement
+- Si proba > 0.7, exécution complète avec outils réels
+
+### 4. SPÉCIALISATIONS MODULAIRES
+
+**a) Active Directory (`modules/ad-assessor.js`) — NOUVEAU**
+```javascript
+class ADAssessor {
+  async assess(domain, findings) {
+    // 1. BloodHound: si sharpound/bloodhound.py disponible, run ingest
+    // 2. Kerberos: check ASREP-roast, Kerberoasting
+    // 3. ACL abuse: DCSync, AdminSDHolder, GPO abuse
+    // 4. Relay: NTLM relay, SMB signing
+    // Retourne: findings AD spécifiques avec sévérité
+  }
+}
+```
+Intégration : appelé si le target-profiler détecte un AD (hébergement exchange, outlook, adfs, ldap dans les headers).
+
+**b) Cloud Exploiter (`modules/cloud-assessor.js`) — RENFORCER**
+Le module `cloud-exploiter` existe dans v8 mais n'est pas intégré à MassCrack.
+```javascript
+class CloudAssessor {
+  async assess(cloudFindings) {
+    // Pour chaque clé AWS/token cloud trouvé :
+    // 1. Valide le format
+    // 2. Tente un describe-* (lecture seule)
+    // 3. Évalue le risque : IAM admin ? S3 full-access ?
+    // 4. Classe: 'critical', 'high', 'medium'
+  }
+}
+```
+Intégration : appelé en Phase 5 (cloud hunting) pour valider les clés trouvées et prioriser les chaînes cloud.
+
+**c) Post-Exploitation (`modules/post-exploit-mini.js`) — NOUVEAU**
+```javascript
+class PostExploitMini {
+  async execute(shellType, target) {
+    // Si RCE ou shell obtenu :
+    // 1. Établit persistance (cron, ssh-key, webshell)
+    // 2. Exfiltre /etc/passwd, .env, config files
+    // 3. Tente lateral movement via SSH keys trouvées
+    // 4. Netcat reverse pour C2
+  }
+}
+```
+Intégration : déclenché par chain-builder après une chaîne RCE→shell.
+
+**d) Bypass Engine (`modules/bypass-engine.js`) — RENFORCER**
+Le bypass-engine existe dans v8.5, l'intégrer à MassCrack :
+- WAF detection après Phase 2 (headers contiennent CF-Ray, AWS-WAF, etc.)
+- Adaptation automatique : payload encoding, rate limiting, proxy rotation
+- Si WAF détecté → activer stealth-engine-pro (existe déjà)
+
+### 5. MÉMOIRE RAG CROSS-SESSION (`modules/rag-memory.js` — INTÉGRER)
+
+Le module `rag-memory.js` existe déjà. L'intégrer à MassCrack :
+
+**a) À la fin de chaque job :**
+```javascript
+await rag.learn('masscrack_job', jobId, {
+  target: job.target,
+  type: profile.type,
+  findingsCount: findings.length,
+  criticalCount: criticals,
+  techniquesUsed: ['subfinder', 'nuclei', ...],
+  techniquesSuccessful: ['sqli_found', 'keys_extracted', ...],
+  chainAttempts: [...],
+  chainSuccesses: [...],
+  duration: elapsed,
+  wafDetected: wafType || null
+});
+```
+
+**b) Au début de chaque nouveau job :**
+```javascript
+const similarTargets = await rag.query(`targets similar to ${targetType}`, { limit: 5 });
+// Utilise les résultats pour :
+// - Prioriser les techniques qui ont marché sur des cibles similaires
+// - Éviter les techniques qui ont échoué
+// - Suggérer des chaînes qui ont réussi
+```
+
+**c) Technique effectiveness tracking :**
+```javascript
+await rag.recordTechniqueResult(target, 'nuclei:sqli', true, { context: 'banking_target' });
+// Plus tard : "sur les cibles bancaires, nuclei SQLi a 85% de succès"
+```
+
+### 6. INTÉGRATION DANS LE PIPELINE EXISTANT
+
+Modifier `mass-cracker-pro.js` pour ajouter les hooks suivants :
+
+```javascript
+// Après Phase 2 (probe) — Profilage cible
+if (this.targetProfiler && ctx.targetProfile === null) {
+  ctx.targetProfile = await this.targetProfiler.profile(target, phaseResults[1], phaseResults[2]);
+  await this.brain.think({ phase: 'target_profiled', profile: ctx.targetProfile });
+}
+
+// Avant chaque phase — Decision gate
+const gateResult = await this.orchestrator.shouldRunPhase(phaseNum, ctx);
+if (!gateResult.run) {
+  this.log(`Skipping phase ${phaseNum}: ${gateResult.reasoning}`);
+  continue;
+}
+
+// Pendant Phase 4 — Adaptive watcher
+if (phaseNum === 4 && this.adaptiveWatcher) {
+  this.adaptiveWatcher.watch(nucleiResults, async (pattern) => {
+    if (pattern.type === 'sqli_concentration') {
+      await this.launchSqlmap(pattern.endpoint);
+    }
+  });
+}
+
+// Après Phase 4 — Chain builder
+if (phaseNum === 4 && this.chainBuilder) {
+  const chains = await this.chainBuilder.evaluate(findings, ctx.targetProfile);
+  for (const chain of chains.filter(c => c.probability > 0.5)) {
+    await this.chainBuilder.execute(chain.id, ctx);
+  }
+}
+
+// Après Phase 5 — Cloud assessor
+if (phaseNum === 5 && this.cloudAssessor) {
+  const cloudKeys = findings.filter(f => f.category === 'aws' || f.category === 'gcp');
+  if (cloudKeys.length > 0) {
+    await this.cloudAssessor.assess(cloudKeys);
+  }
+}
+
+// Post-scan — RAG memory
+if (this.rag) {
+  await this.rag.learnFromSession(findings, jobId);
+}
+
+// Post-scan — Rapport final contextuel
+await this.reportWriter.generate(target, {
+  findings,
+  chains: executedChains,
+  targetProfile: ctx.targetProfile,
+  ragInsights: await this.rag.query(`lessons from ${targetType}`, { limit: 3 })
+});
+```
+
+### 7. RAPPORT CISO DYNAMIQUE (modules/report-writer.js)
+
+Le module `report-writer.js` existe déjà. L'enrichir pour produire :
+
+**a) Résumé exécutif contextualisé :**
+- "Target est une plateforme e-commerce avec 12 endpoints de paiement"
+- "Risque majeur : 3 SQLi sur /api/orders permettent dump complet de la base clients"
+- "Chaîne critique : SQLi → dump → SSH pivot → AD compromise → DCSync"
+
+**b) Heatmap par risque métier :**
+```json
+{
+  "businessImpact": {
+    "customer_data_exposure": { "likelihood": 0.8, "impact": "critical", "revenue_risk": "€500k-2M" },
+    "service_disruption": { "likelihood": 0.3, "impact": "high", "revenue_risk": "€100k-500k" },
+    "compliance_violation": { "likelihood": 0.9, "impact": "critical", "gdpr_fine": "€20M or 4%" }
+  }
+}
+```
+
+**c) Recommandations priorisées :**
+Basées sur le type de cible, les chaînes réussies, et les insights RAG.
+
+### 8. MISE À JOUR omni-gui.js
+
+Ajouter les routes API suivantes :
+
+```
+POST /api/masscrack/contextual-start — Lance MassCrack avec profilage contextuel
+  Body: { target, mode: 'auto'|'aggressive'|'stealth', profileOverride?: 'ecommerce'|'banking'|... }
+GET  /api/masscrack/chains/:jobId — Liste des chaînes tentées et leur statut
+GET  /api/masscrack/target-profile/:jobId — Profil cible détecté
+GET  /api/masscrack/memory — Insights RAG cross-session
+POST /api/masscrack/retry-chain — Réexécuter une chaîne spécifique
+```
+
+### 9. MISE À JOUR FRONTEND (public/app.js + vues)
+
+Dans la vue MassCrack existante, ajouter :
+
+**a) Target Profile Card :**
+- Affiche le type détecté, la confiance, les risk factors
+- Permet de override manuellement le type
+
+**b) Visualisation des chaînes :**
+- Graphique orienté montrant les chaînes tentées
+- Nœuds colorés par statut (success/fail/pending)
+- Animation quand une nouvelle chaîne est tentée
+
+**c) Memory Insights :**
+- Section "Lessons from similar targets"
+- "On previous banking targets, X technique had Y% success"
+- "Techniques à éviter sur ce type de cible"
+
+**d) Rapport contextuel intégré :**
+- Onglet "CISO Report" dans les résultats MassCrack
+- Vue business impact + heatmap + recommandations
+
+---
+
+## FICHIERS À MODIFIER
+
+1. **NOUVEAU** `modules/target-profiler.js` — Profileur de cible intelligent
+2. **NOUVEAU** `modules/orchestrator-contextual.js` — Orchestrateur avec decision gates
+3. **MODIFIER** `modules/chain-builder.js` — Ajouter 15+ règles + executor + validator
+4. **NOUVEAU** `modules/ad-assessor.js` — Active Directory assessment module
+5. **MODIFIER** `modules/cloud-assessor.js` — Renforcer validation de clés cloud
+6. **NOUVEAU** `modules/post-exploit-mini.js` — Post-exploitation légère
+7. **MODIFIER** `modules/bypass-engine.js` — Intégrer WAF detection + adaptation
+8. **INTÉGRER** `modules/rag-memory.js` — Memory cross-session
+9. **MODIFIER** `modules/mass-cracker-pro.js` — Ajouter les 10+ hooks d'intégration
+10. **MODIFIER** `modules/masscrack-extractor-v7.js` — Intégrer profilage dans extraction
+11. **MODIFIER** `modules/report-writer.js` — Rapport CISO dynamique
+12. **MODIFIER** `omni-gui.js` — Routes API contextuelles
+13. **MODIFIER** `public/app.js` — Frontend views pour profile/chains/memory
+14. **MODIFIER** `config.json` — Configuration des nouveaux modules
+
+## CONTRAINTES TECHNIQUES
+
+- Node.js 20+, pas de dépendances externes lourdes
+- Les appels LLM passent par Phantom Brain v6 (qui utilise OpenRouter)
+- Timeout raisonnable : chaque decision gate < 10s, chaque chaîne < 120s
+- Toujours un fallback deterministic si le brain planté ou trop lent
+- Les chaînes doivent être killable (circuit breaker pattern)
+- Toutes les phases existantes doivent pouvoir tourner SANS les nouveaux modules (backward compat)
+- Le scoring de probabilité des chaînes doit être conservatif (faux positif < 5%)
+
+## PRIORITÉ D'IMPLÉMENTATION
+
+1. **target-profiler.js** — Fondation de tout le reste
+2. **chain-builder.js** (renforcement) — Valeur ajoutée immédiate
+3. **orchestrator-contextual.js** — Intégration des décisions
+4. **Hooks dans mass-cracker-pro.js** — Branchement au pipeline
+5. **RAG memory** — Apprentissage cross-session
+6. **Spécialisations** (AD, Cloud, Post-Exploit, Bypass)
+7. **Rapport CISO + Frontend**
+
+## TESTS DE VALIDATION
+
+Après implémentation, ces scénarios doivent passer :
+
+1. Target = WordPress basique → profil détecté "wordpress", priorisation plugins/themes/wp-admin
+2. Target = API GraphQL → profil détecté "api", priorisation introspection/mutation/rate-limit
+3. SQLi trouvé sur target bancaire → chaîne sqli_to_creddump tentée automatiquement
+4. Memory: lancer MassCrack 2× sur le même type → la 2e run utilise les learnings de la 1re
+5. Aucun module LLM disponible → le pipeline déterministe standard s'exécute (backward compat)

@@ -1,0 +1,15 @@
+{
+  "id": "network-pivot",
+  "title": "Analyse & pivot réseau",
+  "objective": "cartographier le réseau local, capturer le trafic vers la cible, extraire des credentials en clair, préparer le pivot",
+  "tools": ["tshark", "tcpdump", "dumpcap", "nmap -sn", "ss", "tcpflow"],
+  "stages": [
+    { "name": "Découverte réseau", "tool": "nmap", "cmd": "nmap -sn -T4 192.168.X.0/24 → hôtes actifs + MAC (fabricant)" },
+    { "name": "Capture ciblée", "tool": "tshark/tcpdump", "cmd": "timeout 30 tshark -i IFACE -f 'host CIBLE' -w capture.pcap" },
+    { "name": "Recherche creds en clair", "tool": "tshark/tcpdump", "cmd": "tshark -r capture.pcap -Y 'http.request.method==POST' -T fields -e http.request.full_uri ; strings creds" },
+    { "name": "Connexions actives", "tool": "ss", "cmd": "ss -tunap | grep IP_CIBLE → relations, services internes" },
+    { "name": "Analyse flux (haut niveau)", "tool": "tshark conv", "cmd": "tshark -r capture.pcap -q -z conv,tcp | head -30" }
+  ],
+  "outcomes": "topologie + captures + credentials en clair → matière pour le pivot et le rapport",
+  "rationale": "Le réseau local est souvent le chemin le plus sûr vers les credentials. Analyser d'abord les POST HTTP (logins) puis les flux anormaux."
+}

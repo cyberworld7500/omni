@@ -1,0 +1,67 @@
+# Secrets & Credentials
+.env
+.env.*
+!.env.example
+config.json
+*.pem
+*.key
+*.crt
+*.p12
+credentials.json
+secrets.json
+
+# API Keys
+*_API_KEY
+
+# Sensitive / Output Data
+/output/
+/extracted/
+/wallets/
+/reports/
+/memory/
+findings.json
+*.dump
+*.db
+*.sqlite
+
+# Logs
+/logs/
+*.log
+npm-debug.log*
+
+# Node
+node_modules/
+.npm
+
+# Backups & Temp
+*.bak
+backup_original/
+public/app.js.bak
+public/style.css.bak
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+
+# Runtime / Uploads
+/.last_chat_id
+/uploads/
+/screenshots/
+/jobs/
+/scopes/
+/intel/profiles/
+/breach/
+/weapons/
+
+# Misc
+*.tar.gz
+push_output.log
+/tools/external/
+/wordlists/SecLists
+/wordlists/fuzzdb
+
+# AI tooling internals (not source)
+.claude/

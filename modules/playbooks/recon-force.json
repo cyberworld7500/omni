@@ -1,0 +1,17 @@
+{
+  "id": "recon-force",
+  "title": "Reconnaissance approfondie",
+  "objective": "cartographie complète de la cible : ports, services, versions, OS, techno, WAF, sous-domaines, certificats",
+  "tools": ["nmap", "masscan", "httpx", "whatweb", "subfinder", "amass", "dnsx", "curl"],
+  "stages": [
+    { "name": "Scan top-ports", "tool": "nmap", "cmd": "nmap -sS -Pn -T4 --top-ports 1000 --min-rate 1500 -oN nmap_top.txt HOST" },
+    { "name": "Fingerprint versions", "tool": "nmap", "cmd": "nmap -sS -Pn -sV --version-intensity 4 -p PORTS HOST" },
+    { "name": "Détection OS", "tool": "nmap", "cmd": "nmap -O -Pn -p 22,80,443,445 HOST (si root)" },
+    { "name": "Probe HTTP multi-ports", "tool": "curl+httpx", "cmd": "curl -sk -m 12 -D- -o /dev/null https://HOST:PORT/ pour CHAQUE port web" },
+    { "name": "Sous-domaines passifs", "tool": "subfinder+amass", "cmd": "subfinder -d DOMAIN -silent | amass enum -passive -d DOMAIN" },
+    { "name": "Détection WAF", "tool": "wafw00f/headers", "cmd": "Analyser Server/Set-Cookie/X-Powered-By pour identifier WAF (cloudflare, akamai…)" },
+    { "name": "Certificat SSL", "tool": "nmap ssl-cert", "cmd": "nmap -sV --script ssl-cert -p 443,8443,9443 HOST" }
+  ],
+  "outcomes": "profil structuré pour le Strategist : ports[], services{}, webApps[], tech[], cms, waf, os",
+  "rationale": "Toute décision d'exploitation repose sur ce profil. Toujours commencer passif → actif pour limiter la détection."
+}

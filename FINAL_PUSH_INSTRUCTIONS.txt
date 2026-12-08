@@ -1,0 +1,110 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║         ⚠️ NETWORK LIMITATION — PUSH FROM YOUR MACHINE                     ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+SITUATION:
+══════════════════════════════════════════════════════════════════════════════
+Claude environment has network constraints preventing long SSH connections.
+Solution: You push from your local terminal (better connectivity).
+
+EVERYTHING IS READY. Just run this:
+
+══════════════════════════════════════════════════════════════════════════════
+
+FROM YOUR LOCAL TERMINAL (not Claude):
+
+    cd /home/mass/pentest/omni
+    git push origin main
+    git push origin v8.0.0
+
+Done! That's it.
+
+══════════════════════════════════════════════════════════════════════════════
+
+WHAT TO EXPECT:
+
+First command (git push origin main):
+───────────────────────────────────────
+Counting objects: ...
+Compressing objects: ...
+Writing objects: ...
+ * [new branch]      main -> main
+
+Second command (git push origin v8.0.0):
+─────────────────────────────────────────
+ * [new tag]         v8.0.0 -> v8.0.0
+
+Then: GitHub Actions auto-triggers (15-20 minutes to build all packages)
+
+══════════════════════════════════════════════════════════════════════════════
+
+VERIFY IT WORKED:
+
+After push, check:
+
+1. https://github.com/cyberworld7500/omni/commits/main
+   (Should show your new commit)
+
+2. https://github.com/cyberworld7500/omni/actions
+   (Should show build jobs running)
+
+3. https://github.com/cyberworld7500/omni/releases/tag/v8.0.0
+   (Release page, downloads appear in ~15 min)
+
+══════════════════════════════════════════════════════════════════════════════
+
+CURRENT STATE (Ready for Push):
+
+✓ Commit: 9b4151b (405 files, 68K insertions)
+✓ Tag: v8.0.0
+✓ All code complete + documented
+✓ CI/CD configured (.github/workflows/build-release.yml)
+✓ Website vitrine ready (web/)
+✓ Zero secrets exposed
+
+JUST NEEDS: Your push command (30 seconds)
+
+══════════════════════════════════════════════════════════════════════════════
+
+Once on GitHub:
+
+→ GitHub Actions auto-builds Linux .deb
+→ GitHub Actions auto-builds macOS .dmg  
+→ GitHub Actions auto-builds Windows .exe
+→ GitHub Actions auto-builds universal .zip
+→ GitHub Release auto-published
+→ Software instantly available for download
+
+No further action needed from you.
+
+══════════════════════════════════════════════════════════════════════════════
+
+Timeline after push:
+
+NOW:           You push (30 sec)
+5 min:         GitHub Actions starts
+10-15 min:     Packages built
+20 min:        Release published
+DONE:          Downloads available globally
+
+══════════════════════════════════════════════════════════════════════════════
+
+Then (Later):
+
+Configure payment system:
+  - Stripe webhook
+  - Crypto handler
+  - License validation
+
+Not blocking. Do when ready.
+
+══════════════════════════════════════════════════════════════════════════════
+
+COMMAND (copy-paste ready):
+
+git push origin main && git push origin v8.0.0
+
+═════════════════════════════════════════════════════════════════════════════
+
+Go push! 🚀
+

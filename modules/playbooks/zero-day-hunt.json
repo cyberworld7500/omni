@@ -1,0 +1,16 @@
+{
+  "id": "zero-day-hunt",
+  "title": "Chasse aux vulnérabilités / CVE / 0-day",
+  "objective": "corréler chaque version de service avec les CVEs connues et les exploits disponibles (zero-day = versions anciennes sans patch)",
+  "tools": ["msf-index", "searchsploit", "nuclei", "nikto", "nmap NSE", "exploitdb"],
+  "stages": [
+    { "name": "Corrélation versions→CVEs", "tool": "msf-index", "cmd": "modules/msf-index matchService(service, version) + matchCves(cveList)" },
+    { "name": "Searchsploit local", "tool": "searchsploit", "cmd": "searchsploit SERVICE VERSION --json → exploits avec chemins locaux" },
+    { "name": "Nuclei templates", "tool": "nuclei", "cmd": "nuclei -u URL -severity critical,high,medium -t exposures,vulnerabilities,misconfiguration" },
+    { "name": "NSE vuln", "tool": "nmap", "cmd": "nmap -sV --script 'vuln and safe' -p PORTS HOST" },
+    { "name": "Nikto (web)", "tool": "nikto", "cmd": "nikto -h URL -Tuning 12345789x -maxtime 300s" },
+    { "name": "Recommandation modules MSF", "tool": "msf-index", "cmd": "Top modules par rank/popularité → prêts à exécuter" }
+  ],
+  "outcomes": "liste de CVEs/matchs exploits classées par criticité + modules MSF recommandés",
+  "rationale": "La base msf-index locale (mille+ modules analysés) est plus fiable et plus rapide qu'un search en ligne. Les versions non patchées récentes = opportunités 0-day."
+}

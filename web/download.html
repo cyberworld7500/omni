@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download OMNI Pentest — Linux, macOS, Windows. GitHub releases. Install instructions and requirements.">
+    <title>Download — OMNI Pentest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">◆ OMNI</a>
+            <div class="nav-menu">
+                <a href="/features.html">Features</a>
+                <a href="/download.html">Download</a>
+                <a href="/docs.html">Docs</a>
+                <a href="/legal.html">About</a>
+                <a href="https://github.com/masscrack/omni" target="_blank" class="github-link" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Download OMNI</h1>
+            <p>Professional pentesting automation. Available for Linux, macOS, and Windows.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="download-section">
+            <h2>Get OMNI Pentest</h2>
+            <p class="section-intro">OMNI is distributed via GitHub releases. Choose your platform below or clone the repository directly.</p>
+
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-icon">🐧</div>
+                    <h3>Linux</h3>
+                    <p>Debian, Ubuntu, RHEL, Fedora, Arch</p>
+                    <a href="https://github.com/masscrack/omni/releases" target="_blank" class="btn btn-secondary">Download for Linux</a>
+                    <code>tar xzf omni-linux-x64.tar.gz</code>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-icon">🍎</div>
+                    <h3>macOS</h3>
+                    <p>Intel & Apple Silicon (M1/M2/M3)</p>
+                    <a href="https://github.com/masscrack/omni/releases" target="_blank" class="btn btn-secondary">Download for macOS</a>
+                    <code>tar xzf omni-macos-arm64.tar.gz</code>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-icon">🪟</div>
+                    <h3>Windows</h3>
+                    <p>Windows 10/11 (64-bit)</p>
+                    <a href="https://github.com/masscrack/omni/releases" target="_blank" class="btn btn-secondary">Download for Windows</a>
+                    <code>extract-zip omni-windows-x64.zip</code>
+                </div>
+            </div>
+
+            <div class="install-alternative">
+                <h3>Or Clone from GitHub</h3>
+                <pre><code>git clone https://github.com/masscrack/omni.git
+cd omni
+npm install
+node omni-agent-v6.js https://target.com</code></pre>
+            </div>
+        </section>
+
+        <section class="requirements-section">
+            <h2>System Requirements</h2>
+
+            <div class="requirements-grid">
+                <div class="requirement-box">
+                    <h4>Minimum</h4>
+                    <ul>
+                        <li><strong>OS:</strong> Linux, macOS 10.14+, Windows 10</li>
+                        <li><strong>CPU:</strong> Quad-core (2.0 GHz)</li>
+                        <li><strong>RAM:</strong> 16 GB (for Mistral 7B)</li>
+                        <li><strong>Disk:</strong> 20 GB free (model + cache)</li>
+                        <li><strong>Network:</strong> Stable internet (1 Mbps+)</li>
+                    </ul>
+                </div>
+
+                <div class="requirement-box">
+                    <h4>Recommended</h4>
+                    <ul>
+                        <li><strong>OS:</strong> Ubuntu 22.04+ or macOS 13+</li>
+                        <li><strong>CPU:</strong> 8+ cores, AVX2 support</li>
+                        <li><strong>RAM:</strong> 32+ GB</li>
+                        <li><strong>GPU:</strong> NVIDIA CUDA 12+ (optional, 3x faster)</li>
+                        <li><strong>Disk:</strong> 50 GB SSD for optimized caching</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="requirements-detail">
+                <h3>Software Dependencies</h3>
+                <div class="deps-list">
+                    <div class="dep-item">
+                        <strong>Node.js 18+</strong>
+                        <p>Download from <a href="https://nodejs.org" target="_blank">nodejs.org</a> or install via package manager.</p>
+                    </div>
+                    <div class="dep-item">
+                        <strong>Python 3.9+</strong> (optional)
+                        <p>Required for extended mobile & IoT scanning modules.</p>
+                    </div>
+                    <div class="dep-item">
+                        <strong>Docker</strong> (optional)
+                        <p>For containerized deployment and isolation. Recommended for production.</p>
+                    </div>
+                    <div class="dep-item">
+                        <strong>OpenSSL 1.1.1+</strong>
+                        <p>Usually pre-installed. Verify: <code>openssl version</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quickstart-section">
+            <h2>Quick Start</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Install Dependencies</h4>
+                    <pre><code># macOS
+brew install node openssl
+
+# Ubuntu/Debian
+sudo apt-get install nodejs npm openssl
+
+# Verify installation
+node --version    # Should be v18+
+npm --version</code></pre>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Download & Extract OMNI</h4>
+                    <pre><code>wget https://github.com/masscrack/omni/releases/download/v7.0/omni-linux-x64.tar.gz
+tar xzf omni-linux-x64.tar.gz
+cd omni
+npm install</code></pre>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Configure & Run</h4>
+                    <pre><code># Copy example config
+cp config.example.json config.json
+
+# Start OMNI with target
+node omni-agent-v6.js https://target.com
+
+# Or start GUI
+./control.sh start    # Opens on http://localhost:3000</code></pre>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>View Results</h4>
+                    <pre><code># Check logs
+tail -f omni.log
+
+# Export findings
+node export-findings.js --format json --output report.json</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="licensing-section">
+            <h2>Licensing & Activation</h2>
+            <p>OMNI Pentest is a professional tool for authorized security testing only.</p>
+
+            <div class="license-info">
+                <div class="info-box">
+                    <h4>Professional License (€500/year)</h4>
+                    <ul>
+                        <li>Unlimited targets & scans</li>
+                        <li>All 15 autonomous agents</li>
+                        <li>Priority updates</li>
+                        <li>Professional support</li>
+                        <li>Multi-OS deployment</li>
+                    </ul>
+                    <p class="info-note">For professional security assessments with explicit authorization.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Activation</h4>
+                    <ol>
+                        <li>Purchase license from <a href="https://paranoid-consulting.com" target="_blank">paranoid-consulting.com</a></li>
+                        <li>Receive activation key via email</li>
+                        <li>Run: <code>omni activate &lt;license-key&gt;</code></li>
+                        <li>Start pentesting</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="legal-note">
+                <p><strong>⚠️ Legal Notice:</strong> OMNI Pentest is for authorized security testing only. Unauthorized access to computer systems is illegal. Users are fully responsible for complying with all applicable laws. See <a href="/legal.html">Legal</a> page for full terms.</p>
+            </div>
+        </section>
+
+        <section class="support-section">
+            <h2>Need Help?</h2>
+            <div class="support-grid">
+                <div class="support-card">
+                    <h4>Documentation</h4>
+                    <p>Read the full documentation and API reference.</p>
+                    <a href="/docs.html">View Docs</a>
+                </div>
+                <div class="support-card">
+                    <h4>GitHub Issues</h4>
+                    <p>Report bugs or request features on GitHub.</p>
+                    <a href="https://github.com/masscrack/omni/issues" target="_blank">Open Issue</a>
+                </div>
+                <div class="support-card">
+                    <h4>Community</h4>
+                    <p>Join our Discord community for support and discussion.</p>
+                    <a href="https://discord.gg/paranoid-consulting" target="_blank">Join Discord</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>OMNI</h4>
+                    <p>Professional pentesting automation for authorized security assessments only.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="/features.html">Features</a></li>
+                        <li><a href="/docs.html">Documentation</a></li>
+                        <li><a href="/download.html">Download</a></li>
+                        <li><a href="/legal.html">Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/legal.html#about">About</a></li>
+                        <li><a href="/legal.html#privacy">Privacy</a></li>
+                        <li><a href="/legal.html#terms">Terms</a></li>
+                        <li><a href="https://github.com/masscrack/omni" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Paranoid Consulting. OMNI Pentest — Authorized Security Assessment Tool.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "detect-shanghai-silver-stock-drain": {
+      "source": "fatfingererr/macro-skills",
+      "sourceType": "github",
+      "skillPath": "skills/detect-shanghai-silver-stock-drain/SKILL.md",
+      "computedHash": "5f07c67e8df0f39b087ab71087e8126d90f1ee4dcf3d001e572bb667ef4d46dc"
+    },
+    "wallet": {
+      "source": "aibtcdev/skills",
+      "sourceType": "github",
+      "skillPath": "wallet/SKILL.md",
+      "computedHash": "f774b3faa8bf1e743455f2dff4b1210f9197e93f224c19832594f79edf3e3c16"
+    }
+  }
+}

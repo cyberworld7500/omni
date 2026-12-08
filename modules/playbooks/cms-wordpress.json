@@ -1,0 +1,15 @@
+{
+  "id": "cms-wordpress",
+  "title": "Exploitation WordPress (et autres CMS)",
+  "objective": "énumérer utilisateurs, plugins/thèmes vulnérables, config, et passer par des exploits connus",
+  "tools": ["wpscan", "droopescan", "curl", "wp-json", "metasploit"],
+  "stages": [
+    { "name": "Enumération wp-json", "tool": "curl", "cmd": "curl URL/wp-json/wp/v2/users → liste des usernames exploitables" },
+    { "name": "Scan wpscan", "tool": "wpscan", "cmd": "wpscan --url URL --enumerate u,vp,vt,tt --plugins-detection aggressive" },
+    { "name": "Plugins vulnérables", "tool": "wpscan-vuln", "cmd": "Corréler plugins+versions détectés → CVEs / exploits" },
+    { "name": "Exploits connus", "tool": "metasploit", "cmd": "search wp_* plugins vulnérables → module adapté" },
+    { "name": "Attaque username", "tool": "hydra/wpscan", "cmd": "wpscan --url URL --passwords rockyou.txt --usernames LIST --max-threads 10" }
+  ],
+  "outcomes": "usernames + plugins/CVEs + (option) accès admin",
+  "rationale": "WordPress = surface énorme : 90% des hacks passent par un plugin. L'énumération des users via wp-json est immédiate et autorisée dans le scope. wpscan est l'outil de référence."
+}

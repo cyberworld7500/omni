@@ -1,0 +1,10 @@
+# OMNI Stealth Engine — Proxy List
+# Format: protocol://host:port (one per line)
+# Lines starting with # are comments
+#
+# Add your proxies here. Examples:
+# http://proxy1.example.com:8080
+# socks5://proxy2.example.com:1080
+# http://user:pass@proxy3.example.com:3128
+#
+# Tor (local): socks5://127.0.0.1:9050
